@@ -54,6 +54,7 @@ def getAllCases(ctype):
     if ctype=="ADMIN":return getCurrentCases('SPI cases needing an Administrator')
     if ctype=="declined":return getCurrentCases('SPI cases declined for checkuser by clerk‎')
     if ctype=="cudeclined":return getCurrentCases('SPI cases declined for checkuser by CU‎')
+    if ctype=="new":return getCurrentCases('New SPI cases')
     if ctype=="open":return getCurrentCases('SPI cases awaiting review‎')
     if ctype=="moreinfo":return getCurrentCases('SPI cases requesting more information‎')
     if ctype=="hold":return getCurrentCases('SPI cases on hold by clerk‎')
@@ -177,7 +178,7 @@ def caseProcessor():
     cudftable = addHeader("CU Declined Cases")+makeTable(caseHistoryCompile(categories))
     print "!!!DONE!!!"
     print "Open table"
-    categories=["open"]
+    categories=["new","open"]
     oftable = addHeader("Open Cases")+makeTable(caseHistoryCompile(categories))
     print "!!!DONE!!!"
     print "Wait table"
